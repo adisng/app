@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "_comment": "Variational XP by task difficulty (W2 Aug 2026, experiment variationalXpDifficulty). Absolute quantity-range -> tier table for TEMPLATE task keys, designed on average human capability. thresholds = exactly 3 boundaries in canonicalUnit. Normal: q < t1 easy, q < t2 medium, q < t3 hard, else very_hard. Reversed (smaller is harder, e.g. screentime): q >= t1 easy, q >= t2 medium, q >= t3 hard, else very_hard. Quantities are normalized to canonicalUnit through HabitUnit before comparing - NEVER a raw unit-string compare (FOOTGUNS #26). Keys absent here fall to the distinct-quantity ladder. DRAFT pending Peter/Desmond product sign-off before Statsig Start. THIS FILE IS BYTE-IDENTICAL IN Rise/Rise/Resources/Mappings/ AND Rise-android/app/src/main/assets/ - edit both or neither (survey_flow_v6.json contract).",
+  "tasks": {
+    "run":            { "canonicalUnit": "km",    "reversed": false, "thresholds": [3, 6, 12] },
+    "cycling":        { "canonicalUnit": "min",   "reversed": false, "thresholds": [30, 90, 180] },
+    "hike":           { "canonicalUnit": "min",   "reversed": false, "thresholds": [45, 120, 240] },
+    "gym":            { "canonicalUnit": "min",   "reversed": false, "thresholds": [30, 60, 120] },
+    "cardio":         { "canonicalUnit": "min",   "reversed": false, "thresholds": [20, 45, 90] },
+    "weighttraining": { "canonicalUnit": "min",   "reversed": false, "thresholds": [30, 60, 120] },
+    "pushup":         { "canonicalUnit": "reps",  "reversed": false, "thresholds": [20, 50, 100] },
+    "situp":          { "canonicalUnit": "reps",  "reversed": false, "thresholds": [25, 60, 120] },
+    "meditate":       { "canonicalUnit": "min",   "reversed": false, "thresholds": [10, 20, 45] },
+    "read":           { "canonicalUnit": "pages", "reversed": false, "thresholds": [10, 30, 80] },
+    "study":          { "canonicalUnit": "min",   "reversed": false, "thresholds": [30, 90, 240] },
+    "language":       { "canonicalUnit": "min",   "reversed": false, "thresholds": [15, 45, 90] },
+    "water":          { "canonicalUnit": "l",     "reversed": false, "thresholds": [1.0, 2.0, 3.5] },
+    "protein":        { "canonicalUnit": "g",     "reversed": false, "thresholds": [80, 120, 180] },
+    "screentime":     { "canonicalUnit": "min",   "reversed": true,  "thresholds": [180, 90, 30] }
+  }
+}
