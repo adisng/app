@@ -5,3 +5,4 @@ work/
 build/
 Payload/
 *.ipa
+ios/LifeReset/GoogleService-Info.plist
