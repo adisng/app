@@ -20,7 +20,7 @@ final class BiometricAuthService: ObservableObject {
         }
     }
 
-    func authenticate(reason: String = "Unlock Life Reset") async {
+    func authenticate(reason: String = "Unlock 2102") async {
         let context = LAContext()
         var error: NSError?
         let policy: LAPolicy = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)

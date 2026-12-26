@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ProfileView: View {
     @StateObject private var health = HealthKitService()
-    @StateObject private var store = StoreService()
     @StateObject private var auth = BiometricAuthService()
     @State private var showSurvey = false
 
@@ -31,32 +30,6 @@ struct ProfileView: View {
                         }
                     }
                     if let error = health.lastError {
-                        Text(error).font(.caption).foregroundStyle(.red)
-                    }
-                }
-
-                Section("Life Reset Pro (StoreKit 2)") {
-                    if store.isPro {
-                        Label("Pro Active", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
-                    } else if store.products.isEmpty {
-                        Button("Load Plans") {
-                            Task { await store.loadProducts() }
-                        }
-                    } else {
-                        ForEach(store.products, id: \.id) { product in
-                            Button {
-                                Task { await store.purchase(product) }
-                            } label: {
-                                HStack {
-                                    Text(product.displayName)
-                                    Spacer()
-                                    Text(product.displayPrice).foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-                    if let error = store.lastError {
                         Text(error).font(.caption).foregroundStyle(.red)
                     }
                 }
